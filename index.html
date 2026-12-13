@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F4C81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>인천 생활·금융 도우미 | Incheon Life &amp; Finance Guide</title>
+<!-- =========================================================
+     [수익화 1] Google AdSense 또는 분석 스크립트 삽입 위치
+     나중에 발급받은 AdSense <script> 태그를 아래에 붙여넣으세요.
+     ========================================================= -->
+<style>
+  :root {
+    --bg: #F4F7FB;
+    --surface: #FFFFFF;
+    --surface-2: #EEF3F9;
+    --text: #111827;
+    --text-muted: #5B667A;
+    --primary: #0F4C81;
+    --primary-soft: #E6F0FA;
+    --accent: #0D9488;
+    --accent-soft: #E6F7F5;
+    --danger: #DC2626;
+    --danger-soft: #FEF2F2;
+    --warn: #D97706;
+    --warn-soft: #FFFBEB;
+    --border: #DCE4EE;
+    --shadow: 0 4px 14px rgba(15, 76, 129, 0.07);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1220;
+      --surface: #131D31;
+      --surface-2: #1B2840;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --primary: #3B82F6;
+      --primary-soft: #172554;
+      --accent: #14B8A6;
+      --accent-soft: #113533;
+      --danger: #F87171;
+      --danger-soft: #3B1219;
+      --warn: #FBBF24;
+      --warn-soft: #36250B;
+      --border: #25344E;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .app-shell {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  header.topbar {
+    background: linear-gradient(135deg, #0F4C81 0%, #1565A8 60%, #0D9488 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand { display: flex; flex-direction: column; min-width: 0; }
+  .brand-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600;
+    background: rgba(255,255,255,0.18); padding: 3px 9px; border-radius: 999px; width: fit-content; margin-bottom: 6px;
+  }
+  .brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  .lang-pills { display: flex; gap: 6px; background: rgba(0,0,0,0.2); padding: 4px; border-radius: 999px; }
+  .lang-btn {
+    border: 0; background: transparent; color: rgba(255,255,255,0.85);
+    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .lang-btn.active { background: #fff; color: #0F4C81; }
+  .status-strip {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .arc-toggle { display: flex; gap: 6px; flex-wrap: wrap; }
+  .arc-chip {
+    border: 1px solid rgba(255,255,255,0.4); background: transparent; color: #fff;
+    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .arc-chip.active { background: #fff; color: #0F4C81; border-color: #fff; }
+  .progress-mini {
+    font-size: 12px; font-weight: 700; font-family: monospace;
+    background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px;
+  }
+  nav.menu-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px;
+  }
+  @media (min-width: 640px) {
+    nav.menu-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  .nav-tile {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; text-align: center; color: var(--text);
+  }
+  .nav-tile.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .nav-tile .ico { font-size: 20px; line-height: 1.2; }
+  .nav-tile .lbl { font-size: 12px; font-weight: 700; word-break: keep-all; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .card p.sub { margin: 0 0 12px; font-size: 13px; color: var(--text-muted); }
+
+  .check-list { display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--surface-2); border-radius: 12px; padding: 11px 12px; cursor: pointer;
+  }
+  .check-item.done { opacity: 0.68; }
+  .check-box {
+    width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0; margin-top: 1px;
+    border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: #fff;
+  }
+  .check-item.done .check-box { background: var(--primary); }
+  .check-text { font-size: 14px; font-weight: 600; flex: 1; min-width: 0; }
+  .check-item.done .check-text { text-decoration: line-through; }
+  .check-note { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 400; }
+
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .sel-pill {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .sel-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .ko-box { background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px; padding: 14px; margin-top: 8px; }
+  .ko-box-title { font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+  .ko-sentence { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.45; }
+  .ko-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  .payslip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .pay-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 12px; padding: 10px; text-align: left; cursor: pointer;
+  }
+  .pay-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+  .pay-btn .k { font-size: 13px; font-weight: 800; display: block; }
+  .pay-btn .v { font-size: 12px; font-family: monospace; color: var(--text-muted); }
+  .pay-explain { background: var(--surface-2); border-radius: 12px; padding: 12px; font-size: 13px; }
+
+  .call-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .call-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .call-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-radius: 14px; padding: 13px; text-decoration: none;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  }
+  .call-card.urgent { background: var(--danger-soft); border-color: var(--danger); }
+  .call-num { font-size: 22px; font-weight: 900; font-family: monospace; color: var(--primary); margin-bottom: 2px; }
+  .call-card.urgent .call-num { color: var(--danger); }
+  .call-name { font-size: 13px; font-weight: 800; }
+  .call-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .info-banner {
+    background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 12px;
+    padding: 10px 12px; font-size: 12px; color: var(--text); margin-top: 10px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--primary); color: #fff; border: 0; border-radius: 12px;
+    padding: 11px 16px; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; width: 100%;
+    margin-top: 8px;
+  }
+  .affiliate-box {
+    border: 1.5px dashed var(--accent); background: var(--accent-soft);
+    border-radius: 14px; padding: 13px; margin-top: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .affiliate-meta { flex: 1; min-width: 180px; }
+  .affiliate-tag { font-size: 10px; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+  .affiliate-title { font-size: 14px; font-weight: 800; margin: 2px 0; }
+  .affiliate-desc { font-size: 12px; color: var(--text-muted); }
+  .affiliate-cta {
+    background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
+    padding: 9px 14px; border-radius: 10px; white-space: nowrap;
+  }
+  .ad-slot {
+    border: 1px dashed var(--border); border-radius: 14px; padding: 14px; text-align: center;
+    font-size: 12px; color: var(--text-muted); margin-top: 12px;
+  }
+  .date-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input[type="date"] {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px; font-size: 14px; font-family: inherit;
+  }
+  .dday-badge {
+    font-family: monospace; font-weight: 800; font-size: 13px;
+    padding: 6px 10px; border-radius: 10px; background: var(--primary-soft); color: var(--primary);
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-badge">📍 <span data-t="region">인천 시범사업 (E-9)</span></span>
+        <h1 data-t="appTitle">생활·금융 통합 도우미</h1>
+      </div>
+      <div class="lang-pills" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="vi">Tiếng Việt</button>
+      </div>
+    </div>
+    <div class="status-strip">
+      <div class="arc-toggle">
+        <button class="arc-chip active" data-arc="new" data-t="arcNew">🌱 한국에 막 왔어요</button>
+        <button class="arc-chip" data-arc="arc" data-t="arcDone">🪪 외국인등록증 있음</button>
+      </div>
+      <div class="progress-mini" id="progressBadge">0 / 0</div>
+    </div>
+  </header>
+
+  <nav class="menu-grid">
+    <button class="nav-tile active" data-tab="arrival"><span class="ico">📱</span><span class="lbl" data-t="tabArrival">입국·통신</span></button>
+    <button class="nav-tile" data-tab="hospital"><span class="ico">🏥</span><span class="lbl" data-t="tabHospital">병원·보험</span></button>
+    <button class="nav-tile" data-tab="housing"><span class="ico">🏠</span><span class="lbl" data-t="tabHousing">주거·기숙사</span></button>
+    <button class="nav-tile" data-tab="salary"><span class="ico">💳</span><span class="lbl" data-t="tabSalary">월급·송금</span></button>
+    <button class="nav-tile" data-tab="todo"><span class="ico">✅</span><span class="lbl" data-t="tabTodo">내 할 일</span></button>
+    <button class="nav-tile" data-tab="help"><span class="ico">🆘</span><span class="lbl" data-t="tabHelp">도움 요청</span></button>
+  </nav>
+
+  <section id="tab-arrival" class="tab-panel">
+    <div class="card">
+      <h2>📱 <span data-t="arrTitle">입국 초기 정착 & 휴대폰 개통</span></h2>
+      <p class="sub" id="arrSub"></p>
+      <div class="check-list" id="arrivalChecks"></div>
+      <div class="info-banner" data-t="arrWarn">
+        ⚠️ 이름·생년월일·영문 철자가 여권/등록증과 다르면 본인확인이 거절됩니다. 통신사 고객센터에 문의하세요.
+      </div>
+      <!-- [수익화 2] 알뜰폰 / 유심 제휴 링크 자리 (href에 실제 제휴 URL 입력) -->
+      <div class="affiliate-box">
+        <div class="affiliate-meta">
+          <div class="affiliate-tag">PARTNER / 제휴 추천</div>
+          <div class="affiliate-title" data-t="affSimTitle">외국인 전용 알뜰폰 유심 바로 개통</div>
+          <div class="affiliate-desc" data-t="affSimDesc">여권만으로 당일 개통 · 다국어 고객센터 지원</div>
+        </div>
+        <a class="affiliate-cta" href="#REPLACE_WITH_SIM_AFFILIATE_URL" target="_blank" rel="noopener" data-t="affCta">자세히 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-hospital" class="tab-panel hidden">
+    <div class="card">
+      <h2>🏥 <span data-t="hospTitle">병원 접수 한국어 문장 만들기</span></h2>
+      <p class="sub" data-t="hospSub">아픈 부위와 시작 시점을 고르면 접수처에 바로 보여줄 수 있는 문장이 만들어집니다.</p>
+      <div class="pill-row" id="partPills"></div>
+      <div class="pill-row" id="whenPills"></div>
+      <div class="ko-box">
+        <div class="ko-box-title" data-t="hospShow">병원 접수처에 이 화면을 보여주세요</div>
+        <div class="ko-sentence" id="koSentence"></div>
+        <div class="ko-sub" id="koSub"></div>
+      </div>
+      <div class="info-banner" data-t="hospInfo">
+        💡 인천시 외국인 의료지원 및 국민건강보험공단 외국어 상담(1577-1000)에서 지원 여부를 확인할 수 있습니다.
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-housing" class="tab-panel hidden">
+    <div class="card">
+      <h2>🏠 <span data-t="houseTitle">기숙사 · 임대차 계약 체크리스트</span></h2>
+      <p class="sub" data-t="houseSub">입실 전이나 이사할 때 아래 항목을 꼭 확인하세요.</p>
+      <div class="pill-row">
+        <button class="sel-pill active" data-htype="dorm" data-t="houseDorm">기숙사</button>
+        <button class="sel-pill" data-htype="rent" data-t="houseRent">개인 임대차(월세)</button>
+      </div>
+      <div class="check-list" id="housingChecks"></div>
+      <div class="info-banner" data-t="houseWarn">
+        📌 이사 후에는 반드시 기한 내 체류지 변경 신고(1345 안내)를 해야 과태료가 나오지 않습니다.
+      </div>
+      <!-- [수익화 3] 쿠팡 파트너스 생필품 제휴 링크 자리 (href에 실제 파트너스 URL 입력) -->
+      <div class="affiliate-box">
+        <div class="affiliate-meta">
+          <div class="affiliate-tag">COUPANG PARTNERS</div>
+          <div class="affiliate-title" data-t="affItemTitle">기숙사·자취 초기 필수 생활용품 모음</div>
+          <div class="affiliate-desc" data-t="affItemDesc">이불·멀티탭·생활세트 (쿠팡 파트너스 활동으로 수수료를 제공받을 수 있습니다)</div>
+        </div>
+        <a class="affiliate-cta" href="#REPLACE_WITH_COUPANG_PARTNERS_URL" target="_blank" rel="noopener" data-t="affCta">상품 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-salary" class="tab-panel hidden">
+    <div class="card">
+      <h2>💳 <span data-t="salTitle">급여명세서 항목 모국어 설명</span></h2>
+      <p class="sub" data-t="salSub">항목을 누르면 월급에서 무엇이 더해지고 빠지는지 쉽게 설명해 드립니다.</p>
+      <div class="payslip-grid" id="payGrid"></div>
+      <div class="pay-explain" id="payExplain"></div>
+      <a class="btn-primary" href="https://spot.wooribank.com" target="_blank" rel="noopener">
+        🏦 <span data-t="salBtn">우리WON글로벌 · 공식 금융 안내 보기</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="tab-todo" class="tab-panel hidden">
+    <div class="card">
+      <h2>✅ <span data-t="todoTitle">내 할 일 & 체류 만료일 알림</span></h2>
+      <p class="sub" data-t="todoSub">체크한 항목과 체류 만료일은 기기에 자동 저장됩니다. 언어를 바꿔도 유지돼요.</p>
+      <div class="date-row">
+        <label for="visaDate" style="font-size:13px;font-weight:700;" data-t="visaLbl">체류 만료일:</label>
+        <input type="date" id="visaDate">
+        <span class="dday-badge" id="ddayBadge">-</span>
+      </div>
+      <div style="height:12px;"></div>
+      <div class="check-list" id="todoSummary"></div>
+    </div>
+  </section>
+
+  <section id="tab-help" class="tab-panel hidden">
+    <div class="card">
+      <h2>🆘 <span data-t="helpTitle">긴급·공식 상담 바로 연결</span></h2>
+      <p class="sub" data-t="helpSub">임금 체불, 체류 문제, 응급 상황 시 공식 상담센터로 바로 전화할 수 있습니다.</p>
+      <div class="call-grid">
+        <a class="call-card urgent" href="tel:119">
+          <div class="call-num">119</div>
+          <div class="call-name" data-t="c119n">응급의료 · 화재</div>
+          <div class="call-desc" data-t="c119d">24시간 긴급 구조·구급차</div>
+        </a>
+        <a class="call-card" href="tel:1345">
+          <div class="call-num">1345</div>
+          <div class="call-name" data-t="c1345n">외국인종합안내센터</div>
+          <div class="call-desc" data-t="c1345d">비자·체류지 변경·출입국</div>
+        </a>
+        <a class="call-card" href="tel:1577-0071">
+          <div class="call-num">1577-0071</div>
+          <div class="call-name" data-t="c1577n">외국인근로자 상담센터</div>
+          <div class="call-desc" data-t="c1577d">임금·근로계약·노동 고충</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- [수익화 4] 하단 광고 배너 슬롯 (AdSense <ins> 태그 삽입 영역) -->
+  <div class="ad-slot">
+    [AdSense Banner Slot — Google AdSense 승인 후 광고 코드를 이 위치에 삽입하세요]
+  </div>
+</div>
+
+<script>
+const I18N = {
+  ko: {
+    region: "인천 시범사업 (E-9)", appTitle: "생활·금융 통합 도우미",
+    arcNew: "🌱 한국에 막 왔어요", arcDone: "🪪 외국인등록증 있음",
+    tabArrival: "입국·통신", tabHospital: "병원·보험", tabHousing: "주거·기숙사",
+    tabSalary: "월급·송금", tabTodo: "내 할 일", tabHelp: "도움 요청",
+    arrTitle: "입국 초기 정착 & 휴대폰 개통",
+    arrSubNew: "여권만 있는 상태예요. 선불 유심 개통과 외국인등록증 신청을 먼저 챙기세요.",
+    arrSubArc: "외국인등록증이 있어요. 본인인증 가능한 후불 요금제와 급여계좌 개설이 가능합니다.",
+    arrWarn: "⚠️ 이름·생년월일·영문 철자가 여권/등록증과 다르면 본인확인이 거절됩니다. 통신사 외국어 고객센터로 문의하세요.",
+    affSimTitle: "외국인 전용 알뜰폰 유심 바로 개통", affSimDesc: "여권만으로 당일 개통 · 다국어 고객센터 지원",
+    affItemTitle: "기숙사·자취 초기 필수 생활용품 모음", affItemDesc: "이불·멀티탭·생활세트 (쿠팡 파트너스 활동으로 수수료를 제공받을 수 있습니다)",
+    affCta: "자세히 보기",
+    hospTitle: "병원 접수 한국어 문장 만들기",
+    hospSub: "아픈 부위와 시작 시점을 고르면 접수처에 바로 보여줄 수 있는 문장이 만들어집니다.",
+    hospShow: "병원 접수처에 이 화면을 보여주세요",
+    hospInfo: "💡 인천시 외국인 의료지원 및 국민건강보험공단 외국어 상담(1577-1000)에서 지원 여부를 확인할 수 있습니다.",
+    houseTitle: "기숙사 · 임대차 계약 체크리스트", houseSub: "입실 전이나 이사할 때 아래 항목을 꼭 확인하세요.",
+    houseDorm: "기숙사", houseRent: "개인 임대차(월세)",
+    houseWarn: "📌 이사 후에는 반드시 기한 내 체류지 변경 신고(1345 안내)를 해야 과태료가 나오지 않습니다.",
+    salTitle: "급여명세서 항목 모국어 설명", salSub: "항목을 누르면 월급에서 무엇이 더해지고 빠지는지 쉽게 설명해 드립니다.",
+    salBtn: "우리WON글로벌 · 공식 금융 안내 보기",
+    todoTitle: "내 할 일 & 체류 만료일 알림", todoSub: "체크한 항목과 체류 만료일은 기기에 자동 저장됩니다. 언어를 바꿔도 유지돼요.",
+    visaLbl: "체류 만료일:",
+    helpTitle: "긴급·공식 상담 바로 연결", helpSub: "임금 체불, 체류 문제, 응급 상황 시 공식 상담센터로 바로 전화할 수 있습니다.",
+    c119n: "응급의료 · 화재", c119d: "24시간 긴급 구조·구급차",
+    c1345n: "외국인종합안내센터", c1345d: "비자·체류지 변경·출입국",
+    c1577n: "외국인근로자 상담센터", c1577d: "임금·근로계약·노동 고충"
+  },
+  en: {
+    region: "Incheon Pilot (E-9)", appTitle: "Life & Finance Guide",
+    arcNew: "🌱 Just arrived", arcDone: "🪪 Have ARC card",
+    tabArrival: "SIM & Setup", tabHospital: "Hospital", tabHousing: "Housing",
+    tabSalary: "Pay & Bank", tabTodo: "My To-Do", tabHelp: "Help / SOS",
+    arrTitle: "Arrival Setup & Mobile SIM",
+    arrSubNew: "Passport only: start with a prepaid SIM and apply for your Alien Registration Card (ARC).",
+    arrSubArc: "With ARC: you can switch to a verified postpaid plan and open a payroll bank account.",
+    arrWarn: "⚠️ Name or birth date mismatches block ID verification. Contact your carrier's foreign-language support.",
+    affSimTitle: "Foreigner Prepaid / Budget SIM", affSimDesc: "Same-day passport activation · Multilingual support",
+    affItemTitle: "Dorm & Room Starter Essentials", affItemDesc: "Bedding, power strip & daily kits (Affiliate link)",
+    affCta: "View",
+    hospTitle: "Hospital Reception Card", hospSub: "Tap your pain area and when it started to show a Korean sentence at the clinic.",
+    hospShow: "Show this screen at the hospital desk",
+    hospInfo: "💡 Check Incheon medical support or NHIS foreign-language helpline (1577-1000) for coverage.",
+    houseTitle: "Dormitory & Lease Checklist", houseSub: "Check these items before moving in or signing a contract.",
+    houseDorm: "Company Dorm", houseRent: "Private Rent",
+    houseWarn: "📌 Report your address change within the deadline (call 1345) after moving to avoid fines.",
+    salTitle: "Payslip Item Explainer", salSub: "Tap any item to see what is added to or deducted from your monthly salary.",
+    salBtn: "Woori WON Global · Official Banking Info",
+    todoTitle: "My To-Do & Visa Expiry", todoSub: "Saved automatically on your device even when you switch languages.",
+    visaLbl: "Visa Expiry:",
+    helpTitle: "Emergency & Official Helplines", helpSub: "Call official centers directly for medical, visa, or wage issues.",
+    c119n: "Emergency / Medical", c119d: "24h Rescue & Ambulance",
+    c1345n: "Immigration Center", c1345d: "Visa & Address Change",
+    c1577n: "Foreign Worker Help", c1577d: "Wages & Labor Issues"
+  },
+  vi: {
+    region: "Thí điểm Incheon (E-9)", appTitle: "Trợ lý Đời sống & Tài chính",
+    arcNew: "🌱 Mới đến Hàn Quốc", arcDone: "🪪 Đã có thẻ cư trú (ARC)",
+    tabArrival: "SIM & Nhập cảnh", tabHospital: "Bệnh viện", tabHousing: "Nhà ở",
+    tabSalary: "Lương & Gửi tiền", tabTodo: "Việc cần làm", tabHelp: "Hỗ trợ",
+    arrTitle: "Ổn định ban đầu & Đăng ký SIM",
+    arrSubNew: "Chỉ có hộ chiếu: đăng ký SIM trả trước và làm thẻ cư trú người nước ngoài (ARC).",
+    arrSubArc: "Đã có thẻ ARC: có thể đăng ký gói cước trả sau chính chủ và mở tài khoản nhận lương.",
+    arrWarn: "⚠️ Sai tên hoặc ngày sinh sẽ không xác minh được danh tính. Hãy gọi tổng đài hỗ trợ đa ngôn ngữ của nhà mạng.",
+    affSimTitle: "Đăng ký SIM giá rẻ cho người nước ngoài", affSimDesc: "Kích hoạt trong ngày bằng hộ chiếu · Hỗ trợ đa ngôn ngữ",
+    affItemTitle: "Đồ dùng thiết yếu khi mới vào KTX", affItemDesc: "Chăn ga, ổ cắm điện, bộ sinh hoạt (Liên kết tiếp thị)",
+    affCta: "Xem ngay",
+    hospTitle: "Tạo câu tiếng Hàn khám bệnh", hospSub: "Chọn vị trí đau và thời điểm bắt đầu để đưa cho quầy tiếp nhận xem.",
+    hospShow: "Đưa màn hình này cho quầy tiếp nhận bệnh viện",
+    hospInfo: "💡 Kiểm tra hỗ trợ y tế Incheon hoặc tổng đài bảo hiểm NHIS (1577-1000).",
+    houseTitle: "Danh sách kiểm tra Ký túc xá & Thuê nhà", houseSub: "Kiểm tra kỹ các mục dưới đây trước khi vào ở hoặc ký hợp đồng.",
+    houseDorm: "Ký túc xá", houseRent: "Thuê nhà riêng",
+    houseWarn: "📌 Sau khi chuyển nhà phải khai báo đổi địa chỉ đúng hạn (gọi 1345) để tránh bị phạt.",
+    salTitle: "Giải thích bảng lương", salSub: "Nhấn vào từng mục để xem khoản được cộng thêm hoặc khấu trừ.",
+    salBtn: "Woori WON Global · Hướng dẫn ngân hàng chính thức",
+    todoTitle: "Việc cần làm & Hạn cư trú", todoSub: "Trạng thái được lưu tự động trên máy ngay cả khi đổi ngôn ngữ.",
+    visaLbl: "Ngày hết hạn visa:",
+    helpTitle: "Kết nối khẩn cấp & Tư vấn chính thức", helpSub: "Gọi trực tiếp tổng đài chính thức khi gặp vấn đề lương, cư trú hoặc cấp cứu.",
+    c119n: "Cấp cứu · Cứu hỏa", c119d: "Hỗ trợ khẩn cấp 24/7",
+    c1345n: "Tổng đài Xuất nhập cảnh", c1345d: "Visa & Đổi địa chỉ",
+    c1577n: "Tư vấn Lao động", c1577d: "Lương & Hợp đồng lao động"
+  }
+};
+
+const ARRIVAL_ITEMS = [
+  { id: "arr_sim_pre", arc: "new",
+    ko: ["여권으로 선불 유심(데이터·통화) 개통하기", "본인확인(PASS) 불가, 입국 직후 연락용"],
+    en: ["Get a prepaid SIM with passport", "No PASS ID verification yet; for basic calls/data"],
+    vi: ["Mở SIM trả trước bằng hộ chiếu", "Chưa xác minh được PASS; dùng nghe gọi cơ bản"] },
+  { id: "arr_arc", arc: "new",
+    ko: ["출입국·외국인청 방문해 외국인등록증 신청하기", "지문 등록 및 체류지 서류 지참"],
+    en: ["Apply for ARC at Immigration Office", "Bring passport, photo, and address proof"],
+    vi: ["Làm thẻ cư trú (ARC) tại Cục Xuất nhập cảnh", "Mang hộ chiếu, ảnh và giấy xác nhận chỗ ở"] },
+  { id: "arr_bank_new", arc: "new",
+    ko: ["급여통장 개설 준비물(여권·근로계약서) 확인", "은행 방문 전 사업장 담당자와 일정 확인"],
+    en: ["Prepare passport & labor contract for bank", "Check schedule with workplace manager"],
+    vi: ["Chuẩn bị hộ chiếu & hợp đồng để mở tài khoản", "Hỏi lịch đi ngân hàng với quản lý xưởng"] },
+  { id: "arr_sim_post", arc: "arc",
+    ko: ["등록증으로 본인인증 가능한 후불 요금제 전환", "금융 앱·정부24 본인확인(PASS/문자) 가능"],
+    en: ["Switch to verified postpaid SIM with ARC", "Enables banking & government ID verification"],
+    vi: ["Chuyển sang SIM trả sau chính chủ bằng ARC", "Xác minh được ứng dụng ngân hàng & dịch vụ công"] },
+  { id: "arr_bank_arc", arc: "arc",
+    ko: ["급여계좌 개설 및 우리WON글로벌 앱 연결", "해외송금 수수료 우대 및 수취액 확인"],
+    en: ["Open payroll account & link Woori WON Global", "Check overseas remittance fee & payout"],
+    vi: ["Mở tài khoản lương & kết nối Woori WON Global", "Kiểm tra phí chuyển tiền về nước"] }
+];
+
+const HOUSING_ITEMS = {
+  dorm: [
+    { id: "hd_cost", ko: ["입실 전 보증금·월 기숙사비 금액 확인", "근로계약서 내용과 일치하는지 체크"],
+      en: ["Check deposit & monthly dorm fee", "Must match your labor contract"],
+      vi: ["Kiểm tra tiền cọc & phí ký túc xá hàng tháng", "Đối chiếu với hợp đồng lao động"] },
+    { id: "hd_util", ko: ["전기·수도·가스·난방비 분담 기준 확인", "계절별 추가 비용 여부 확인"],
+      en: ["Check electricity, water, gas split rules", "Ask about seasonal heating costs"],
+      vi: ["Kiểm tra cách chia tiền điện, nước, gas", "Hỏi rõ phí sưởi ấm theo mùa"] },
+    { id: "hd_deduct", ko: ["급여에서 공제되는 항목 서면 동의 확인", "무단 공제 시 1577-0071 상담"],
+      en: ["Confirm written consent for salary deduction", "Call 1577-0071 if deducted without consent"],
+      vi: ["Kiểm tra văn bản đồng ý khấu trừ vào lương", "Gọi 1577-0071 nếu bị trừ sai"] }
+  ],
+  rent: [
+    { id: "hr_owner", ko: ["계약 상대방 신분증과 등기사항증명서 소유자 일치 확인", "대리인 계약 시 위임장 확인"],
+      en: ["Verify landlord ID matches property registry", "Ask for power of attorney if using an agent"],
+      vi: ["Đối chiếu CMND chủ nhà và sổ đỏ (등기부등본)", "Kiểm tra giấy ủy quyền nếu qua người đại diện"] },
+    { id: "hr_fee", ko: ["보증금·월세·관리비 포함 항목(수도/인터넷) 구분", "특약 사항 문구 사진으로 보관"],
+      en: ["Confirm deposit, rent, and maintenance fee items", "Take photos of special contract clauses"],
+      vi: ["Làm rõ tiền cọc, tiền thuê và phí quản lý", "Chụp ảnh lưu các điều khoản đặc biệt"] },
+    { id: "hr_move", ko: ["이사 후 14일 이내 체류지 변경 신고하기", "관할 주민센터 또는 하이코리아(1345)"],
+      en: ["Report new address within 14 days", "Local community center or HiKorea (1345)"],
+      vi: ["Khai báo đổi địa chỉ trong 14 ngày", "Tại UBND phường hoặc HiKorea (1345)"] }
+  ]
+};
+
+const PARTS = [
+  { id: "head", ko: "머리", en: "Head", vi: "Đầu" },
+  { id: "stomach", ko: "배", en: "Stomach", vi: "Bụng" },
+  { id: "chest", ko: "가슴", en: "Chest", vi: "Ngực" },
+  { id: "back", ko: "허리/손발", en: "Back / Limb", vi: "Lưng / Tay chân" },
+  { id: "tooth", ko: "치아", en: "Tooth", vi: "Răng" }
+];
+const WHENS = [
+  { id: "today", ko: "오늘부터", en: "Since today", vi: "Từ hôm nay" },
+  { id: "yest", ko: "어제부터", en: "Since yesterday", vi: "Từ hôm qua" },
+  { id: "days", ko: "며칠 전부터", en: "For a few days", vi: "Từ vài ngày trước" }
+];
+
+const PAYSLIP = [
+  { id: "base", amount: "2,096,270원+",
+    ko: ["기본급", "근로계약서에 정해진 월 기본 임금입니다. 최저임금 이상이어야 합니다."],
+    en: ["Base Pay", "Fixed monthly wage written in your contract. Must meet minimum wage."],
+    vi: ["Lương cơ bản", "Mức lương cố định ghi trong hợp đồng, phải đạt mức tối thiểu."] },
+  { id: "over", amount: "+1.5x",
+    ko: ["연장·야간 수당", "정규 시간 외 근무(연장)나 밤 10시~새벽 6시(야간) 근무 시 가산되는 수당입니다."],
+    en: ["Overtime / Night Pay", "Extra pay (usually 1.5x) for overtime or night shifts (22:00–06:00)."],
+    vi: ["Phụ cấp tăng ca / đêm", "Tiền cộng thêm khi làm quá giờ hoặc làm ca đêm (22:00–06:00)."] },
+  { id: "ins", amount: "-공제",
+    ko: ["건강보험·고용보험", "병원비 혜택을 위한 건강보험료 등이 법정 비율대로 공제됩니다."],
+    en: ["Health & Insurance", "Statutory deductions for National Health Insurance and employment insurance."],
+    vi: ["Bảo hiểm y tế / XH", "Khoản khấu trừ theo luật định để được hưởng hỗ trợ khám chữa bệnh."] },
+  { id: "dorm", amount: "-확인",
+    ko: ["기숙사비·식비 공제", "사전 동의한 숙식비만 공제할 수 있습니다. 과다 공제 시 1577-0071로 문의하세요."],
+    en: ["Dorm / Meal Deduction", "Only pre-agreed amounts can be deducted. Call 1577-0071 if overcharged."],
+    vi: ["Khấu trừ KTX / ăn uống", "Chỉ được trừ khoản đã thỏa thuận trước. Gọi 1577-0071 nếu trừ quá mức."] }
+];
+
+let state = {
+  lang: localStorage.getItem("worker_lang") || "ko",
+  arc: localStorage.getItem("worker_arc") || "new",
+  tab: "arrival", htype: "dorm", part: "stomach", when: "yest", pay: "base"
+};
+
+function isChecked(id) { return localStorage.getItem("chk_" + id) === "1"; }
+function toggleCheck(id) { localStorage.setItem("chk_" + id, isChecked(id) ? "0" : "1"); renderAll(); }
+
+function renderTexts() {
+  const dict = I18N[state.lang];
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const k = el.getAttribute("data-t");
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.getElementById("arrSub").textContent = state.arc === "new" ? dict.arrSubNew : dict.arrSubArc;
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+  document.querySelectorAll(".arc-chip").forEach(b => b.classList.toggle("active", b.dataset.arc === state.arc));
+  document.querySelectorAll(".nav-tile").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + state.tab));
+  document.querySelectorAll("[data-htype]").forEach(b => b.classList.toggle("active", b.dataset.htype === state.htype));
+}
+
+function makeCheckEl(item) {
+  const done = isChecked(item.id);
+  const [title, note] = item[state.lang];
+  const div = document.createElement("div");
+  div.className = "check-item" + (done ? " done" : "");
+  div.innerHTML = `<div class="check-box">${done ? "✓" : ""}</div><div class="check-text">${title}<div class="check-note">${note}</div></div>`;
+  div.addEventListener("click", () => toggleCheck(item.id));
+  return div;
+}
+
+function renderLists() {
+  const arrWrap = document.getElementById("arrivalChecks");
+  arrWrap.innerHTML = "";
+  ARRIVAL_ITEMS.filter(i => i.arc === state.arc).forEach(i => arrWrap.appendChild(makeCheckEl(i)));
+
+  const hWrap = document.getElementById("housingChecks");
+  hWrap.innerHTML = "";
+  HOUSING_ITEMS[state.htype].forEach(i => hWrap.appendChild(makeCheckEl(i)));
+
+  const allItems = [...ARRIVAL_ITEMS.filter(i => i.arc === state.arc), ...HOUSING_ITEMS[state.htype]];
+  document.getElementById("progressBadge").textContent = `${allItems.filter(i => isChecked(i.id)).length} / ${allItems.length}`;
+
+  const todoWrap = document.getElementById("todoSummary");
+  todoWrap.innerHTML = "";
+  allItems.forEach(i => todoWrap.appendChild(makeCheckEl(i)));
+}
+
+function renderHospital() {
+  const pWrap = document.getElementById("partPills");
+  pWrap.innerHTML = "";
+  PARTS.forEach(p => {
+    const b = document.createElement("button");
+    b.className = "sel-pill" + (p.id === state.part ? " active" : "");
+    b.textContent = p[state.lang];
+    b.onclick = () => { state.part = p.id; renderHospital(); };
+    pWrap.appendChild(b);
+  });
+  const wWrap = document.getElementById("whenPills");
+  wWrap.innerHTML = "";
+  WHENS.forEach(w => {
+    const b = document.createElement("button");
+    b.className = "sel-pill" + (w.id === state.when ? " active" : "");
+    b.textContent = w[state.lang];
+    b.onclick = () => { state.when = w.id; renderHospital(); };
+    wWrap.appendChild(b);
+  });
+  const pObj = PARTS.find(x => x.id === state.part);
+  const wObj = WHENS.find(x => x.id === state.when);
+  document.getElementById("koSentence").textContent = `"${wObj.ko} ${pObj.ko}가(이) 아파요. 외국인근로자입니다. 통역 안내가 필요해요."`;
+  const subMap = {
+    ko: "진료 전 건강보험 적용 여부와 예상 비용을 함께 확인해 주세요.",
+    en: `"My ${pObj.en.toLowerCase()} has hurt ${wObj.en.toLowerCase()}. I need interpreter support."`,
+    vi: `"Tôi bị đau ${pObj.vi.toLowerCase()} ${wObj.vi.toLowerCase()}. Tôi cần hỗ trợ phiên dịch."`
+  };
+  document.getElementById("koSub").textContent = subMap[state.lang];
+}
+
+function renderPayslip() {
+  const grid = document.getElementById("payGrid");
+  grid.innerHTML = "";
+  PAYSLIP.forEach(item => {
+    const b = document.createElement("button");
+    b.className = "pay-btn" + (item.id === state.pay ? " active" : "");
+    b.innerHTML = `<span class="k">${item[state.lang][0]}</span><span class="v">${item.amount}</span>`;
+    b.onclick = () => { state.pay = item.id; renderPayslip(); };
+    grid.appendChild(b);
+  });
+  document.getElementById("payExplain").textContent = PAYSLIP.find(x => x.id === state.pay)[state.lang][1];
+}
+
+function renderVisaDate() {
+  const input = document.getElementById("visaDate");
+  const saved = localStorage.getItem("worker_visa_date") || "";
+  if (saved && !input.value) input.value = saved;
+  const val = input.value;
+  const badge = document.getElementById("ddayBadge");
+  if (!val) { badge.textContent = "D-day"; return; }
+  const diff = Math.ceil((new Date(val) - new Date().setHours(0,0,0,0)) / 86400000);
+  badge.textContent = diff >= 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+}
+
+function renderAll() { renderTexts(); renderLists(); renderHospital(); renderPayslip(); renderVisaDate(); }
+
+document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => {
+  state.lang = b.dataset.lang; localStorage.setItem("worker_lang", state.lang); renderAll();
+}));
+document.querySelectorAll(".arc-chip").forEach(b => b.addEventListener("click", () => {
+  state.arc = b.dataset.arc; localStorage.setItem("worker_arc", state.arc); renderAll();
+}));
+document.querySelectorAll(".nav-tile").forEach(b => b.addEventListener("click", () => {
+  state.tab = b.dataset.tab; renderAll();
+}));
+document.querySelectorAll("[data-htype]").forEach(b => b.addEventListener("click", () => {
+  state.htype = b.dataset.htype; renderAll();
+}));
+document.getElementById("visaDate").addEventListener("change", (e) => {
+  localStorage.setItem("worker_visa_date", e.target.value); renderVisaDate();
+});
+renderAll();
+</script>
+</body>
+</html>
