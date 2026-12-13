@@ -249,8 +249,8 @@
       <div class="info-banner" data-t="arrWarn">
         ⚠️ 이름·생년월일·영문 철자가 여권/등록증과 다르면 본인확인이 거절됩니다. 통신사 고객센터에 문의하세요.
       </div>
-      <!-- [수익화 2] 알뜰폰 / 유심 제휴 링크 자리 (href에 실제 제휴 URL 입력) -->
-      <div class="affiliate-box">
+      <!-- [수익화 2] 알뜰폰 / 유심 제휴 링크 자리 (제휴 링크 확보 시 hidden 클래스 제거 후 href 교체) -->
+      <div class="affiliate-box hidden">
         <div class="affiliate-meta">
           <div class="affiliate-tag">PARTNER / 제휴 추천</div>
           <div class="affiliate-title" data-t="affSimTitle">외국인 전용 알뜰폰 유심 바로 개통</div>
@@ -290,14 +290,14 @@
       <div class="info-banner" data-t="houseWarn">
         📌 이사 후에는 반드시 기한 내 체류지 변경 신고(1345 안내)를 해야 과태료가 나오지 않습니다.
       </div>
-      <!-- [수익화 3] 쿠팡 파트너스 생필품 제휴 링크 자리 (href에 실제 파트너스 URL 입력) -->
+      <!-- [수익화 3] 쿠팡 파트너스 생필품 제휴 링크 (ID: AF8400775) -->
       <div class="affiliate-box">
         <div class="affiliate-meta">
           <div class="affiliate-tag">COUPANG PARTNERS</div>
           <div class="affiliate-title" data-t="affItemTitle">기숙사·자취 초기 필수 생활용품 모음</div>
-          <div class="affiliate-desc" data-t="affItemDesc">이불·멀티탭·생활세트 (쿠팡 파트너스 활동으로 수수료를 제공받을 수 있습니다)</div>
+          <div class="affiliate-desc" data-t="affItemDesc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
         </div>
-        <a class="affiliate-cta" href="#REPLACE_WITH_COUPANG_PARTNERS_URL" target="_blank" rel="noopener" data-t="affCta">상품 보기</a>
+        <a class="affiliate-cta" href="https://link.coupang.com/a/jrOj6MuR8m" target="_blank" rel="noopener" data-t="affCta">상품 보기</a>
       </div>
     </div>
   </section>
@@ -352,8 +352,8 @@
     </div>
   </section>
 
-  <!-- [수익화 4] 하단 광고 배너 슬롯 (AdSense <ins> 태그 삽입 영역) -->
-  <div class="ad-slot">
+  <!-- [수익화 4] 하단 광고 배너 슬롯 (AdSense 승인 후 hidden 제거 및 <ins> 태그 삽입) -->
+  <div class="ad-slot hidden">
     [AdSense Banner Slot — Google AdSense 승인 후 광고 코드를 이 위치에 삽입하세요]
   </div>
 </div>
@@ -370,7 +370,7 @@ const I18N = {
     arrSubArc: "외국인등록증이 있어요. 본인인증 가능한 후불 요금제와 급여계좌 개설이 가능합니다.",
     arrWarn: "⚠️ 이름·생년월일·영문 철자가 여권/등록증과 다르면 본인확인이 거절됩니다. 통신사 외국어 고객센터로 문의하세요.",
     affSimTitle: "외국인 전용 알뜰폰 유심 바로 개통", affSimDesc: "여권만으로 당일 개통 · 다국어 고객센터 지원",
-    affItemTitle: "기숙사·자취 초기 필수 생활용품 모음", affItemDesc: "이불·멀티탭·생활세트 (쿠팡 파트너스 활동으로 수수료를 제공받을 수 있습니다)",
+    affItemTitle: "기숙사·자취 초기 필수 생활용품 모음", affItemDesc: "이불·멀티탭·생활세트 · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
     affCta: "자세히 보기",
     hospTitle: "병원 접수 한국어 문장 만들기",
     hospSub: "아픈 부위와 시작 시점을 고르면 접수처에 바로 보여줄 수 있는 문장이 만들어집니다.",
